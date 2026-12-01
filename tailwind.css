@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@source "./index.html";
+:root { color-scheme: light; font-family: Tahoma, Arial, sans-serif; background: #AA822C; }
+body { min-height: 100svh; margin: 0; background: #AA822C; position: relative; overflow-x: hidden; }
+main { z-index: 1; }
+.brand-logo { max-width: 290px; height: auto; filter: drop-shadow(0 8px 18px rgba(67,40,0,.12)); }
+.logo-wrap { animation: logo-rise 1.15s cubic-bezier(.16,1,.3,1) both; }
+.content { animation: content-rise .85s .72s cubic-bezier(.16,1,.3,1) both; }
+.divider { width: 52px; height: 1px; margin: 15px 0 22px; background: rgba(255,255,255,.55); }
+.catalog-label { font-family: Georgia, 'Times New Roman', serif; font-size: 12px; letter-spacing: .27em; opacity: .9; }
+.download-btn { margin-top: 30px; max-width: 300px; min-height: 62px; padding: 16px 24px; background: #fff; color: #694d12; text-decoration: none; box-shadow: 0 9px 24px rgba(69,43,0,.17); transition: transform .24s ease, box-shadow .24s ease, background .24s ease; }
+.download-btn:hover { transform: translateY(-3px); background: #fff9eb; box-shadow: 0 13px 30px rgba(69,43,0,.25); }
+.download-btn:active { transform: scale(.97); }
+.download-btn:focus-visible { outline-color: #fff; }
+.file-info { margin-top: 18px; font-size: 12px; color: #fff; }
+.file-info span { padding: 0 5px; }
+.site-footer { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); width: 100%; font-size: 11px; letter-spacing: .19em; color: #fff; animation: content-rise .8s 1s both; }
+@keyframes logo-rise { from { opacity:0; transform: translateY(65px) scale(.96); } to { opacity:1; transform: translateY(0) scale(1); } }
+@keyframes content-rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+@media (max-height: 620px) { .brand-logo { max-width: 190px; } .site-footer { position: static; padding: 12px 0 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
